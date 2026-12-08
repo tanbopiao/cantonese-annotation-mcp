@@ -35,6 +35,7 @@ import time
 from mcp.server.fastmcp import FastMCP
 
 import yue_correction
+import yue_numbers
 import yue_store
 
 mcp = FastMCP("cantonese-annotation-mcp")
@@ -109,6 +110,17 @@ def yue_suggest(text: str, apply: bool = False) -> str:
 
 
 @mcp.tool()
+def yue_normalize(text: str) -> str:
+    """数字写法归一：把初稿里的阿拉伯数字转成汉字读法。
+
+    text: ASR 初稿文本。年份（4位+年）按位读（2026年→二〇二六年），
+    数量按数值读（20→二十、100→一百）；英文字母相邻的数字不动（MP3 保留）。
+    返回归一后文本。用于校对前统一口径，避免「20 vs 廿」这类非真实差异。
+    """
+    return json.dumps({"normalized": yue_numbers.canonical(text)}, ensure_ascii=False)
+
+
+@mcp.tool()
 def yue_ingest(records: list, corpus_path: str = "", source: str = "") -> str:
     """校对入库：把校对完成的音字对照批量写入语料库。
 
@@ -140,14 +152,15 @@ def yue_corpus_stats(corpus_path: str = "") -> str:
 
 @mcp.tool()
 def selftest() -> str:
-    """自测：正字词表、替换逻辑、入库校验、统计全量自检，返回逐项结果。"""
+    """自测：正字词表、替换逻辑、数字归一、入库校验、统计全量自检，返回逐项结果。"""
     ok1, f1 = yue_correction.selftest()
+    ok3, f3 = yue_numbers.selftest()
     with tempfile.TemporaryDirectory() as td:
         ok2, f2 = yue_store.selftest(td)
-    total, fails = ok1 + ok2, f1 + f2
+    total, fails = ok1 + ok2 + ok3, f1 + f2 + f3
     return json.dumps({
         "pass": total,
-        "total": 10,
+        "total": 21,
         "ok": not fails,
         "failures": fails,
     }, ensure_ascii=False)
