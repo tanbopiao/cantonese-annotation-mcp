@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/cantonese-annotation-mcp",
+  "title": "Cantonese Annotation MCP",
+  "description": "Cantonese speech annotation MCP: ASR drafts, correction suggestions, corpus ingest self-check.",
+  "repository": {
+    "url": "https://github.com/tanbopiao/cantonese-annotation-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "cantonese-annotation-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

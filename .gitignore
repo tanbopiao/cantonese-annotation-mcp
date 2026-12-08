@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.nfs*
+data/
+audio/
+*.wav
+*.mp3
+cantonese_corpus.jsonl
