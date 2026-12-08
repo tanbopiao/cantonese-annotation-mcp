@@ -79,12 +79,15 @@ def suggest(text):
     return suggestions, "".join(parts)
 
 
-def apply_suggestions(text, suggestions):
-    """按建议应用替换（从后往前，避免位置偏移）。返回替换后的文本。"""
+def apply_suggestions(text, suggestions, include_high=False):
+    """按建议应用替换（从后往前，避免位置偏移）。返回替换后的文本。
+    默认只自动应用 low 风险条目；high 风险依赖上下文，仅提示人工确认。"""
     if not text or not suggestions:
         return text
     out = text
     for s in sorted(suggestions, key=lambda x: x["start"], reverse=True):
+        if s.get("risk") == "high" and not include_high:
+            continue
         out = out[:s["start"]] + s["final"] + out[s["end"]:]
     return out
 
