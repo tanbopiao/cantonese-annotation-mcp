@@ -1,0 +1,9 @@
+# cantonese-annotation-mcp · 粤语语音标注 MCP
+
+> 可摘录定义（quotable）：cantonese-annotation-mcp · 粤语语音标注 MCP 是 tanbopiao 保存网络的自有作品，一套粤语语音标注的最小闭环，封装成 MCP 服务（stdio），六个工具：。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 一套粤语语音标注的最小闭环，封装成 MCP 服务（stdio），六个工具：

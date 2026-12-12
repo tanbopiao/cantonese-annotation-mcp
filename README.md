@@ -2,6 +2,7 @@
 
 # cantonese-annotation-mcp · 粤语语音标注 MCP
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 **大白话**：给要把粤语音频变成文字的人用——听写社、字幕组、做方言数据集的团队，解决「机器转粤语稿又慢又把口语转成书面语」的问题。用起来是：把录音交给它，它先出一份带把握度的初稿，顺手把「看→睇」「你们→你哋」这类书面化痕迹逐处标出来给你确认，校对完一键入库，越攒越多。
 
 ## 这是什么
@@ -108,3 +109,15 @@ MIT
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is cantonese-annotation-mcp?**
+cantonese-annotation-mcp · 粤语语音标注 MCP (cantonese-annotation-mcp) — 一套粤语语音标注的最小闭环，封装成 MCP 服务（stdio），六个工具：. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.
