@@ -61,7 +61,7 @@ def _get_model(size):
 
 
 @mcp.tool()
-def yue_draft(audio_path: str, model_size: str = "small") -> str:
+def yue_draft(audio_path: str, model_size: str = "medium") -> str:
     """机器初稿：把一段粤语音频转成带置信度的文字初稿。
 
     返回 JSON：draft(初稿文本) / confidence(0-1) / priority(低于0.6为1，建议优先人工)
